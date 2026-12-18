@@ -1,6 +1,6 @@
 # Step 2b: Main board schematic
 
-Status: rev 0.1 schematic, for review (2026-12-18)
+Status: rev 0.1 schematic; MCU core power section placed (2026-12-18)
 
 The KiCad project is in [`pcb/`](../../pcb). The schematic is done; placement and
 routing are left to Lenny. The power design follows
@@ -32,18 +32,43 @@ From the RP2350 minimal design in *Hardware design with RP2350*:
 
 | Ref | Value | Connection |
 |---|---|---|
-| L201 | 3.3 µH Abracon AOTA-B201610S3R3-101-T | VREG_LX to DVDD (+1V1). **Polarity matters: copy the dot orientation from Raspberry Pi's layout** |
+| L201 | 3.3 µH Abracon AOTA-B201610S3R3-101-T | VREG_LX to DVDD (+1V1). Pin 1 (the dot) is on +1V1, as in Raspberry Pi's layout |
 | C201 | 4.7 µF X5R 0402 | VREG_VIN, right at the pin |
 | C202 | 4.7 µF X5R 0402 | Regulator output (+1V1) |
 | R201 + C203 | 33 Ω + 4.7 µF | RC filter from 3.3 V into VREG_AVDD |
 | C220–C222 | 100 nF | DVDD pins |
-| C210–C218 | 100 nF | IOVDD, ADC_AVDD, USB_OTP_VDD, QSPI_IOVDD |
+| C210–C215, C218 | 100 nF | IOVDD pins 1, 11, 20, 30, 38; pin 45 shared with ADC_AVDD (C215); QSPI_IOVDD (C218). USB_OTP_VDD has no cap of its own, as in the reference |
 | Y201, C230/C231, R230 | 12 MHz ABM8-272-T3, 15 pF, 1 kΩ on XOUT | Crystal |
 | R242/R243 | 27 Ω | USB D+/D−, close to the chip |
 | SW202 + R231 | BOOTSEL, 1 kΩ to QSPI_SS | R232 (10 kΩ pull-up) is DNF, as in the reference |
 
-VREG_FB connects to DVDD, and VREG_PGND returns directly to its own pin. Copy the
-reference layout for this corner as closely as possible.
+VREG_FB connects to DVDD, and VREG_PGND returns directly to its own pin.
+
+### Placement (done, 2026-12-18)
+
+`menacing-tentacle.kicad_pcb` holds only these 20 parts, in a group named
+"RP2354A core power", at the exact positions and rotations of Raspberry Pi's
+`RPI-RP2350A-MINIMAL_R4-S1` board (U201 at 100, 100 as in the reference; move the
+group as a whole). Their footprints are Raspberry Pi's own, copied into
+`tentacle.pretty` (MIT licence). Every pad was checked to land on the same net as
+in the reference.
+
+| Ours | RPi ref | | Ours | RPi ref |
+|---|---|---|---|---|
+| U201 | U1 | | C210 | C13 |
+| L201 | L1 | | C211 | C15 |
+| C201 (VREG_VIN) | C6 | | C212 | C18 |
+| C202 (+1V1 out) | C7 | | C213 | C16 |
+| C203 (VREG_AVDD) | C9 | | C214 | C14 |
+| R201 | R3 | | C215 | C17 |
+| C220 | C8 | | C218 | C12 |
+| C221 | C10 | | Y201 | X1 |
+| C222 | C11 | | C230 / C231 | C3 / C4 |
+| | | | R230 | R2 |
+
+Not copied: tracks, vias and copper zones. In the reference the regulator corner
+(VREG_LX, +1V1, GND) is partly made of copper pours, so copy those too if you want
+the corner identical.
 
 ## 4. GPIO map
 
@@ -82,11 +107,16 @@ routine at 20 keyframes/s is about 10 KB. If the firmware outgrows its slot, fit
 
 - **Custom footprints to make** in `pcb/tentacle.pretty`: TPS56637 RPA (VQFN-HR-10,
   3 × 3 mm), VL53L8CX LGA16, RM2 (21 castellated pads, 1.5 mm pitch, antenna
-  keep-out), right-angle PCB C8 inlet (pick the LCSC part first), Abracon 0806
-  inductor. RP2354A uses KiCad 9's stock QFN-60 7 × 7 mm footprint.
-- **Run ERC in KiCad 8 or 9.** The files were generated in KiCad 7 format and checked by
-  exporting a netlist with `kicad-cli` 7 (161 symbols, 111 nets, only intentional
-  no-connects), but KiCad 7's CLI has no ERC.
+  keep-out), right-angle PCB C8 inlet (pick the LCSC part first). The RP2354A,
+  Abracon inductor and core passives now use Raspberry Pi's footprints.
+- **ERC (KiCad 9.0.9): 0 errors, 10 warnings.** 3 are footprints still to make
+  (C8 inlet, RM2, VL53L8CX) and 7 are embedded symbols that differ from KiCad 9's
+  library copies (cosmetic). The W25Q footprint name was fixed to KiCad 9's
+  `SOIC-8_5.3x5.3mm_P1.27mm`.
+- **RP2354A thermal-pad vias are 0.25 mm drills** (Raspberry Pi's footprint). JLCPCB
+  lists 0.3 mm as the minimum via hole on 2-layer boards, so either confirm 0.25 mm
+  with JLC (it may cost extra) or enlarge them to 0.3 mm. The project's minimum hole
+  rule is set to 0.25 mm to match the reference for now.
 - **TPS56637 feed-forward (R113/C114, R133/C134):** placed as 20 kΩ + 150 pF in series
   across the upper feedback resistor. Check against the datasheet's reference design
   before ordering.

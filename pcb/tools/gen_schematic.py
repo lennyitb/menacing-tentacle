@@ -283,7 +283,7 @@ mcu.block("USB-C (data + logic power only)", [
 ])
 
 mcu.block("Optional second flash or PSRAM on QSPI CS1 (DNP)", [
-    Comp("U250", "Memory_Flash:W25Q128JVS", "W25Q128JVS (or APS6404L PSRAM)", "Package_SO:SOIC-8_5.23x5.23mm_P1.27mm",
+    Comp("U250", "Memory_Flash:W25Q128JVS", "W25Q128JVS (or APS6404L PSRAM)", "Package_SO:SOIC-8_5.3x5.3mm_P1.27mm",
          by_name={"~{CS}": "QSPI_CS1", "CLK": "QSPI_SCLK", "DI(IO0)": "QSPI_SD0", "DO(IO1)": "QSPI_SD1",
                   "IO2": "QSPI_SD2", "IO3": "QSPI_SD3", "VCC": "+3V3", "GND": "GND"}, dnp=True),
     C("C250", "100n", "+3V3", dnp=True),
