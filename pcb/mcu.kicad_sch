@@ -2146,7 +2146,7 @@
         (effects
           (font
             (size 1.27 1.27))))
-      (property "Footprint" "Package_SO:SOIC-8_5.23x5.23mm_P1.27mm"
+      (property "Footprint" "Package_SO:SOIC-8_5.3x5.3mm_P1.27mm"
         (at 0 0 0)
         (effects
           (font
@@ -3618,7 +3618,7 @@
         (font
           (size 1.27 1.27))
         (justify left)))
-    (property "Footprint" "Package_DFN_QFN:QFN-60-1EP_7x7mm_P0.4mm_EP3.4x3.4mm"
+    (property "Footprint" "tentacle:RP2350A_QFN-60_RPi"
       (at 71.12 91.44 0)
       (effects
         (font
@@ -3787,7 +3787,7 @@
           (size 1.27 1.27)) hide)))
   (symbol
     (lib_id "Device:L")
-    (at 38.1 185.42 0)
+    (at 38.1 185.42 180)
     (unit 1)
     (in_bom yes)
     (on_board yes)
@@ -3823,7 +3823,7 @@
         (font
           (size 1.27 1.27))
         (justify left) hide))
-    (property "Note" "Polarity matters: match the dot to Raspberry Pi's layout"
+    (property "Note" "Pin 1 (dot) on +1V1, as in Raspberry Pi's layout"
       (at 38.1 185.42 0)
       (effects
         (font
@@ -3886,7 +3886,7 @@
         (font
           (size 1.27 1.27))
         (justify left)))
-    (property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
+    (property "Footprint" "tentacle:C_0402_RPi_wide"
       (at 60.96 182.88 0)
       (effects
         (font
@@ -3961,7 +3961,7 @@
         (font
           (size 1.27 1.27))
         (justify left)))
-    (property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
+    (property "Footprint" "tentacle:C_0402_RPi_wide"
       (at 83.82 182.88 0)
       (effects
         (font
@@ -4036,7 +4036,7 @@
         (font
           (size 1.27 1.27))
         (justify left)))
-    (property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+    (property "Footprint" "tentacle:R_0402_RPi"
       (at 106.68 182.88 0)
       (effects
         (font
@@ -4105,7 +4105,7 @@
         (font
           (size 1.27 1.27))
         (justify left)))
-    (property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
+    (property "Footprint" "tentacle:C_0402_RPi"
       (at 129.54 187.96 0)
       (effects
         (font
@@ -4174,7 +4174,7 @@
         (font
           (size 1.27 1.27))
         (justify left)))
-    (property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
+    (property "Footprint" "tentacle:C_0402_RPi"
       (at 38.1 238.76 0)
       (effects
         (font
@@ -4243,7 +4243,7 @@
         (font
           (size 1.27 1.27))
         (justify left)))
-    (property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
+    (property "Footprint" "tentacle:C_0402_RPi"
       (at 60.96 238.76 0)
       (effects
         (font
@@ -4312,7 +4312,7 @@
         (font
           (size 1.27 1.27))
         (justify left)))
-    (property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
+    (property "Footprint" "tentacle:C_0402_RPi"
       (at 83.82 238.76 0)
       (effects
         (font
@@ -4381,7 +4381,7 @@
         (font
           (size 1.27 1.27))
         (justify left)))
-    (property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
+    (property "Footprint" "tentacle:C_0402_RPi"
       (at 106.68 238.76 0)
       (effects
         (font
@@ -4450,7 +4450,7 @@
         (font
           (size 1.27 1.27))
         (justify left)))
-    (property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
+    (property "Footprint" "tentacle:C_0402_RPi"
       (at 129.54 238.76 0)
       (effects
         (font
@@ -4519,7 +4519,7 @@
         (font
           (size 1.27 1.27))
         (justify left)))
-    (property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
+    (property "Footprint" "tentacle:C_0402_RPi"
       (at 152.4 238.76 0)
       (effects
         (font
@@ -4539,157 +4539,12 @@
       (project "menacing-tentacle"
         (path "/c9ae74d0-a80b-592b-abda-cae950b44690/d42bce81-b1cd-5347-a715-3abea6b0a420"
           (reference "C215")
-          (unit 1)))))
-  (global_label "+3V3"
-    (shape bidirectional)
-    (at 175.26 234.95 90)
-    (fields_autoplaced)
-    (effects
-      (font
-        (size 1.27 1.27))
-      (justify left))
-    (uuid "24827ac9-0142-598c-ac7a-90cd23255c57")
-    (property "Intersheetrefs" "${INTERSHEET_REFS}"
-      (at 175.26 234.95 0)
+          (unit 1))))
+    (property "Note" "IOVDD pin 45 and ADC_AVDD (C17 in RPi design)"
+      (at 152.4 238.76 0)
       (effects
         (font
           (size 1.27 1.27)) hide)))
-  (global_label "GND"
-    (shape bidirectional)
-    (at 175.26 242.57 270)
-    (fields_autoplaced)
-    (effects
-      (font
-        (size 1.27 1.27))
-      (justify right))
-    (uuid "b5a39251-b7eb-5ceb-8234-1537f7b99419")
-    (property "Intersheetrefs" "${INTERSHEET_REFS}"
-      (at 175.26 242.57 0)
-      (effects
-        (font
-          (size 1.27 1.27)) hide)))
-  (symbol
-    (lib_id "Device:C")
-    (at 175.26 238.76 0)
-    (unit 1)
-    (in_bom yes)
-    (on_board yes)
-    (dnp no)
-    (uuid "784d9f32-b641-569d-8c03-a599eb3f2e13")
-    (property "Reference" "C216"
-      (at 177.8 237.49 0)
-      (effects
-        (font
-          (size 1.27 1.27))
-        (justify left)))
-    (property "Value" "100n"
-      (at 177.8 240.03 0)
-      (effects
-        (font
-          (size 1.27 1.27))
-        (justify left)))
-    (property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
-      (at 175.26 238.76 0)
-      (effects
-        (font
-          (size 1.27 1.27))
-        (justify left) hide))
-    (property "Datasheet" "~"
-      (at 175.26 238.76 0)
-      (effects
-        (font
-          (size 1.27 1.27))
-        (justify left) hide))
-    (property "Note" "ADC_AVDD"
-      (at 175.26 238.76 0)
-      (effects
-        (font
-          (size 1.27 1.27))
-        (justify left) hide))
-    (pin "1"
-      (uuid "60cac5c2-decf-5f3a-8a12-c07af707b98c"))
-    (pin "2"
-      (uuid "3bc18132-e4f8-5024-ab7b-b13b9b1e1e4c"))
-    (instances
-      (project "menacing-tentacle"
-        (path "/c9ae74d0-a80b-592b-abda-cae950b44690/d42bce81-b1cd-5347-a715-3abea6b0a420"
-          (reference "C216")
-          (unit 1)))))
-  (global_label "+3V3"
-    (shape bidirectional)
-    (at 198.12 234.95 90)
-    (fields_autoplaced)
-    (effects
-      (font
-        (size 1.27 1.27))
-      (justify left))
-    (uuid "c5196a7f-7c7c-584b-b047-7c10bc0cb4a6")
-    (property "Intersheetrefs" "${INTERSHEET_REFS}"
-      (at 198.12 234.95 0)
-      (effects
-        (font
-          (size 1.27 1.27)) hide)))
-  (global_label "GND"
-    (shape bidirectional)
-    (at 198.12 242.57 270)
-    (fields_autoplaced)
-    (effects
-      (font
-        (size 1.27 1.27))
-      (justify right))
-    (uuid "ced9ac08-b2fc-5cda-bc1e-8d9c1ec76ebc")
-    (property "Intersheetrefs" "${INTERSHEET_REFS}"
-      (at 198.12 242.57 0)
-      (effects
-        (font
-          (size 1.27 1.27)) hide)))
-  (symbol
-    (lib_id "Device:C")
-    (at 198.12 238.76 0)
-    (unit 1)
-    (in_bom yes)
-    (on_board yes)
-    (dnp no)
-    (uuid "75470567-5687-53b3-b81f-f3f2fa7ea548")
-    (property "Reference" "C217"
-      (at 200.66 237.49 0)
-      (effects
-        (font
-          (size 1.27 1.27))
-        (justify left)))
-    (property "Value" "100n"
-      (at 200.66 240.03 0)
-      (effects
-        (font
-          (size 1.27 1.27))
-        (justify left)))
-    (property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
-      (at 198.12 238.76 0)
-      (effects
-        (font
-          (size 1.27 1.27))
-        (justify left) hide))
-    (property "Datasheet" "~"
-      (at 198.12 238.76 0)
-      (effects
-        (font
-          (size 1.27 1.27))
-        (justify left) hide))
-    (property "Note" "USB_OTP_VDD"
-      (at 198.12 238.76 0)
-      (effects
-        (font
-          (size 1.27 1.27))
-        (justify left) hide))
-    (pin "1"
-      (uuid "b117e7be-e226-5c78-bb24-2e1661cecc12"))
-    (pin "2"
-      (uuid "b33c34ec-7c9d-5f7d-bb29-17876163022e"))
-    (instances
-      (project "menacing-tentacle"
-        (path "/c9ae74d0-a80b-592b-abda-cae950b44690/d42bce81-b1cd-5347-a715-3abea6b0a420"
-          (reference "C217")
-          (unit 1)))))
   (global_label "+3V3"
     (shape bidirectional)
     (at 220.98 234.95 90)
@@ -4738,7 +4593,7 @@
         (font
           (size 1.27 1.27))
         (justify left)))
-    (property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
+    (property "Footprint" "tentacle:C_0402_RPi"
       (at 220.98 238.76 0)
       (effects
         (font
@@ -4882,7 +4737,7 @@
         (font
           (size 1.27 1.27))
         (justify left)))
-    (property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
+    (property "Footprint" "tentacle:C_0402_RPi"
       (at 266.7 238.76 0)
       (effects
         (font
@@ -4951,7 +4806,7 @@
         (font
           (size 1.27 1.27))
         (justify left)))
-    (property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
+    (property "Footprint" "tentacle:C_0402_RPi"
       (at 289.56 238.76 0)
       (effects
         (font
@@ -5020,7 +4875,7 @@
         (font
           (size 1.27 1.27))
         (justify left)))
-    (property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
+    (property "Footprint" "tentacle:C_0402_RPi"
       (at 312.42 238.76 0)
       (effects
         (font
@@ -5117,7 +4972,7 @@
         (font
           (size 1.27 1.27))
         (justify left)))
-    (property "Footprint" "Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm"
+    (property "Footprint" "tentacle:Crystal_3225_RPi"
       (at 45.72 292.1 0)
       (effects
         (font
@@ -5190,7 +5045,7 @@
         (font
           (size 1.27 1.27))
         (justify left)))
-    (property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
+    (property "Footprint" "tentacle:C_0402_RPi"
       (at 68.58 289.56 0)
       (effects
         (font
@@ -5259,7 +5114,7 @@
         (font
           (size 1.27 1.27))
         (justify left)))
-    (property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
+    (property "Footprint" "tentacle:C_0402_RPi"
       (at 91.44 292.1 0)
       (effects
         (font
@@ -5328,7 +5183,7 @@
         (font
           (size 1.27 1.27))
         (justify left)))
-    (property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+    (property "Footprint" "tentacle:R_0402_RPi"
       (at 114.3 294.64 0)
       (effects
         (font
@@ -6523,7 +6378,7 @@
         (font
           (size 1.27 1.27))
         (justify left)))
-    (property "Footprint" "Package_SO:SOIC-8_5.23x5.23mm_P1.27mm"
+    (property "Footprint" "Package_SO:SOIC-8_5.3x5.3mm_P1.27mm"
       (at 58.42 441.96 0)
       (effects
         (font
