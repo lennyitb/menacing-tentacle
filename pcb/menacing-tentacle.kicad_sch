@@ -1,0 +1,120 @@
+(kicad_sch
+  (version 20230121)
+  (generator eeschema)
+  (uuid "c9ae74d0-a80b-592b-abda-cae950b44690")
+  (paper "A4")
+  (title_block
+    (title "menacing-tentacle main board")
+    (date "2026-12-18")
+    (rev "0.1")
+    (company "menacing-tentacle"))
+  (lib_symbols)
+  (sheet
+    (at 25.4 30.48)
+    (size 50.8 15.24)
+    (fields_autoplaced)
+    (stroke
+      (width 0.1524)
+      (type solid))
+    (fill
+      (color 0 0 0 0))
+    (uuid "2a98591a-83d3-5711-a953-221de15c4797")
+    (property "Sheet name" "Power"
+      (at 25.4 29.7684 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left bottom)))
+    (property "Sheet file" "power.kicad_sch"
+      (at 25.4 46.3116 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left top)))
+    (instances
+      (project "menacing-tentacle"
+        (path "/c9ae74d0-a80b-592b-abda-cae950b44690"
+          (page "2")))))
+  (sheet
+    (at 25.4 55.88)
+    (size 50.8 15.24)
+    (fields_autoplaced)
+    (stroke
+      (width 0.1524)
+      (type solid))
+    (fill
+      (color 0 0 0 0))
+    (uuid "d42bce81-b1cd-5347-a715-3abea6b0a420")
+    (property "Sheet name" "MCU"
+      (at 25.4 55.1684 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left bottom)))
+    (property "Sheet file" "mcu.kicad_sch"
+      (at 25.4 71.7116 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left top)))
+    (instances
+      (project "menacing-tentacle"
+        (path "/c9ae74d0-a80b-592b-abda-cae950b44690"
+          (page "3")))))
+  (sheet
+    (at 25.4 81.28)
+    (size 50.8 15.24)
+    (fields_autoplaced)
+    (stroke
+      (width 0.1524)
+      (type solid))
+    (fill
+      (color 0 0 0 0))
+    (uuid "2dbec786-a16f-5e2c-b960-07960b758302")
+    (property "Sheet name" "IO"
+      (at 25.4 80.5684 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left bottom)))
+    (property "Sheet file" "io.kicad_sch"
+      (at 25.4 97.1116 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left top)))
+    (instances
+      (project "menacing-tentacle"
+        (path "/c9ae74d0-a80b-592b-abda-cae950b44690"
+          (page "4")))))
+  (text "Main board, rev 0.1 schematic."
+    (at 101.6 30.48 0)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left bottom))
+    (uuid "0f8b8025-d860-586f-a288-86e645961387"))
+  (text "Power: docs/spec/02-power.md. Board details and GPIO map: docs/spec/03-main-board.md."
+    (at 101.6 38.1 0)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left bottom))
+    (uuid "a11d98bf-66ef-56a2-8d83-9b54e6bdf357"))
+  (text "Generated net-label schematic: every connection is a global label. Tidy freely."
+    (at 101.6 45.72 0)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left bottom))
+    (uuid "be59fc7f-6090-5d14-9716-88fd0c125cef"))
+  (text "Footprints named tentacle:* do not exist yet: make them before layout\n(TPS56637 RPA, VL53L8CX LGA16, RM2, C8 inlet)."
+    (at 101.6 53.34 0)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left bottom))
+    (uuid "d8efd8b6-2e08-514a-a9ae-389f1e695795"))
+  (sheet_instances
+    (path "/"
+      (page "1"))))

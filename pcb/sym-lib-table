@@ -1,0 +1,3 @@
+(sym_lib_table
+  (lib (name "tentacle")(type "KiCad")(uri "${KIPRJMOD}/tentacle.kicad_sym")(options "")(descr "Project symbols: RP2354A, TPS56637, VL53L8CX, RM2, IEC C8 inlet"))
+)
